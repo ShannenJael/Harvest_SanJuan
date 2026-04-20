@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how to use the visitation tools, media library, and giving page at Harvest Baptist Church San Juan.">
+    <title>How To Use | Harvest Baptist Church San Juan</title>
+
+    <link rel="icon" type="image/png" href="../images/hbcsanjuan_logo_with_border.png">
+    <link rel="apple-touch-icon" href="../images/hbcsanjuan_logo_with_border.png">
+
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#14AFB1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HBC San Juan">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .howto-overview-grid,
+        .howto-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .howto-overview-card,
+        .howto-step-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .howto-overview-card {
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .howto-overview-card h3,
+        .howto-step-card h3 {
+            color: var(--dark-bg);
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .howto-overview-card i,
+        .howto-step-card .step-number {
+            color: var(--primary-color);
+        }
+
+        .howto-step-card .step-number {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-light);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .howto-note {
+            background: #fff8e1;
+            border-left: 4px solid var(--primary-color);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .howto-link-list {
+            list-style: none;
+            margin-top: var(--spacing-md);
+        }
+
+        .howto-link-list li + li {
+            margin-top: var(--spacing-sm);
+        }
+
+        .howto-link-list a {
+            font-weight: 600;
+        }
+
+        .howto-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-logo">
+                    <a href="../index.html">
+                        <img src="../images/hbcsanjuan_logo_with_border.png" alt="Harvest Baptist Church San Juan Logo">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="mobile-logo">
+                    <a href="../index.html">
+                        <img src="../images/hbcsanjuan_logo_with_border.png" alt="Harvest Baptist Church San Juan Logo">
+                    </a>
+                </div>
+
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+                    <span class="menu-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <span class="menu-label">Menu</span>
+                </button>
+
+                <ul class="nav-menu">
+                    <li class="dropdown">
+                        <a href="#">I'm New <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="mission.html">Our Mission</a></li>
+                            <li><a href="beliefs.html">What We Believe</a></li>
+                            <li><a href="staff.html">Meet Our Staff</a></li>
+                            <li><a href="visit.html">Plan Your Visit</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="how-to-use.html">How To Use</a></li>
+                            <li><a href="visitors-card.html">Visitors Card</a></li>
+                            <li><a href="prayer.html">Prayer Requests</a></li>
+                            <li><a href="counseling.html">Counseling</a></li>
+                            <li><a href="heaven.html">Heaven</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="next-steps.html">Next Steps</a></li>
+                    <li class="dropdown">
+                        <a href="ministries.html">Ministries <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu two-column">
+                            <li><a href="children.html">Kids</a></li>
+                            <li><a href="missions.html">Missions</a></li>
+                            <li><a href="visitation.html">Visitation</a></li>
+                            <li class="dropdown sub-dropdown">
+                                <a href="#">More <i class="fas fa-chevron-down"></i></a>
+                                <ul class="dropdown-menu sub-menu">
+                                    <li><a href="ushers-help.php">Ushers Help</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#">Media <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://www.facebook.com/" target="_blank">Connect on Facebook</a></li>
+                            <li><a href="media-library.html">Harvest Media Library</a></li>
+                            <li><a href="media/learn-signs.html">Learn Signs</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="directions.html">Directions</a></li>
+                    <li><a href="give.html">Give</a></li>
+                </ul>
+
+                <div class="nav-cta-buttons">
+                    <a href="visit.html" class="btn btn-nav-outline">Plan Your Visit</a>
+                    <a href="heaven.html" class="btn btn-nav-filled">Heaven</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1>How To Use</h1>
+            <p>A simple guide for using the visitation tools, photo repository, and giving page.</p>
+        </div>
+    </section>
+
+    <section class="ministry-single-content">
+        <div class="container">
+            <div class="program-section">
+                <h2><i class="fas fa-compass"></i> Start Here</h2>
+                <div class="program-details">
+                    <p>This page is here to help members and volunteers use the main tools on the Harvest Baptist Church San Juan website. If you are unsure where to begin, use the quick guide below and then open the tool you need.</p>
+                    <div class="howto-overview-grid">
+                        <div class="howto-overview-card">
+                            <h3><i class="fas fa-map-signs"></i> Visitation Page</h3>
+                            <p>Use this area for new move-ins, visitation card updates, visitation reports, and printable visitation card creation.</p>
+                        </div>
+                        <div class="howto-overview-card">
+                            <h3><i class="fas fa-photo-video"></i> Photo Repository</h3>
+                            <p>Use the media library to log in, open folders, upload files, download files, and organize media for ministry use.</p>
+                        </div>
+                        <div class="howto-overview-card">
+                            <h3><i class="fas fa-hand-holding-heart"></i> Giving Page</h3>
+                            <p>Use this page for GCash, PayPal, in-person giving, or church office drop-off information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="program-section">
+                <h2><i class="fas fa-map-signs"></i> How To Use The Visitation Page</h2>
+                <div class="program-details">
+                    <p>The visitation page brings together several different tools. Each button is meant for a different kind of work, so it helps to know which one you need before you start.</p>
+                    <div class="howto-steps-grid">
+                        <div class="howto-step-card">
+                            <div class="step-number">1</div>
+                            <h3>Open the visitation page</h3>
+                            <p>Go to the Visitation page from the Ministries menu. You will see sections for New Move Ins and Visitation Helps.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">2</div>
+                            <h3>Choose the correct visitation tool</h3>
+                            <p>Use <strong>Visit New Move Ins</strong> if you are following up with people who recently moved into the area. Use <strong>View Volunteers</strong> if you want to see who is already helping.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">3</div>
+                            <h3>Submit updates after a visit</h3>
+                            <p>Use <strong>Visitation Card Update</strong> to fill out the card details such as name, address, distance, comments, and your own name before submitting the form.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">4</div>
+                            <h3>Open reports or create cards</h3>
+                            <p>Use <strong>Visitation Report</strong> to log in and review submitted reports. Use <strong>Visitation Card Creation</strong> to log in, upload a spreadsheet, and generate printable visitation cards.</p>
+                        </div>
+                    </div>
+                    <div class="howto-note">
+                        <p><strong>Helpful note:</strong> The report page and visitation card creation page require a login. If you do not have credentials yet, contact the church office or the person managing visitation records.</p>
+                    </div>
+                    <div class="howto-cta-row">
+                        <a href="visitation.html" class="btn btn-primary">Open Visitation Page</a>
+                        <a href="visitation-card.html" class="btn btn-secondary">Visitation Card Update</a>
+                        <a href="visitation-report.html" class="btn btn-secondary">Visitation Report</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="program-section">
+                <h2><i class="fas fa-photo-video"></i> How To Use The Photo Repository</h2>
+                <div class="program-details">
+                    <p>The photo repository is the Harvest Media Library. It is designed for storing, organizing, and retrieving ministry photos, videos, and other files.</p>
+                    <div class="howto-steps-grid">
+                        <div class="howto-step-card">
+                            <div class="step-number">1</div>
+                            <h3>Log in first</h3>
+                            <p>Open the Media Library and enter the username and password provided to you. After login, the folder view and upload tools will appear.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">2</div>
+                            <h3>Browse folders</h3>
+                            <p>Use the folder tree on the left to move between folders. Click a folder to open it and see its files on the main panel.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">3</div>
+                            <h3>Upload or organize files</h3>
+                            <p>Use <strong>Upload Files</strong> or drag files into the upload area. You can also create folders, move files, and download items when needed.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">4</div>
+                            <h3>Delete with care</h3>
+                            <p>The media library allows file and folder deletion. Before deleting anything, double-check that the item is no longer needed because removal may affect other ministry workers.</p>
+                        </div>
+                    </div>
+                    <div class="howto-note">
+                        <p><strong>Helpful note:</strong> If you only need to view or download a file, avoid deleting or moving folders unless you are responsible for organizing the library.</p>
+                    </div>
+                    <div class="howto-cta-row">
+                        <a href="media-library.html" class="btn btn-primary">Open Media Library</a>
+                        <a href="media/learn-signs.html" class="btn btn-secondary">Open Learn Signs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="program-section">
+                <h2><i class="fas fa-hand-holding-heart"></i> How To Use The Giving Page</h2>
+                <div class="program-details">
+                    <p>The giving page gives several ways to support the ministry. Choose the method that is easiest and safest for you.</p>
+                    <div class="howto-steps-grid">
+                        <div class="howto-step-card">
+                            <div class="step-number">1</div>
+                            <h3>Choose your giving method</h3>
+                            <p>You can give through <strong>GCash</strong>, <strong>PayPal</strong>, <strong>in person during services</strong>, or by <strong>church office drop-off</strong>.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">2</div>
+                            <h3>Use the GCash details or QR code</h3>
+                            <p>If you are using GCash, follow the listed number and account name, or scan the QR code on the page with your GCash app.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">3</div>
+                            <h3>Use PayPal if giving online</h3>
+                            <p>Select the PayPal button to continue to the secure PayPal donation page and follow the payment steps there.</p>
+                        </div>
+                        <div class="howto-step-card">
+                            <div class="step-number">4</div>
+                            <h3>Contact the church if you have questions</h3>
+                            <p>If you need help with giving records or instructions, use the email listed on the giving page to reach the church office.</p>
+                        </div>
+                    </div>
+                    <ul class="howto-link-list">
+                        <li><a href="give.html">Open the Giving Page</a></li>
+                        <li><a href="contact.html">Contact the Church Office</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="program-section">
+                <h2><i class="fas fa-life-ring"></i> Need Help?</h2>
+                <div class="program-details">
+                    <p>If a page does not load correctly, your login does not work, or you are unsure which tool to use, please contact the church office before trying again. It is better to ask first than to submit the wrong report or delete the wrong media file.</p>
+                    <div class="howto-cta-row">
+                        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                        <a href="visit.html" class="btn btn-secondary">Plan Your Visit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Harvest Baptist Church San Juan</h3>
+                    <p>San Juan, Philippines</p>
+                    <p class="footer-tagline">A place you can call home.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Service Times</h4>
+                    <p>Sunday School: 9:30 - 10:30 AM</p>
+                    <p>Worship Service: 10:30 - 11:30 AM</p>
+                    <p>Gospel Hour: 2:00 PM - 4:00 PM</p>
+                    <p>Wednesday Prayer Meeting: 7:30 - 8:30 PM</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="beliefs.html">What We Believe</a></li>
+                        <li><a href="ministries.html">Ministries</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 44 San Perfecto St., San Juan, Metro Manila 1500, Philippines</p>
+                    <p><i class="fas fa-phone"></i> 09274814536</p>
+                    <p><i class="fas fa-envelope"></i> harvestbaptistchurch@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Harvest Baptist Church San Juan of San Juan, Philippines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/pwa-install.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registered: ', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
