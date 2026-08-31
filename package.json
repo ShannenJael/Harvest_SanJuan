@@ -1,0 +1,21 @@
+{
+  "name": "hbcsanjuan-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-netlify.mjs",
+    "dev": "npm run build && netlify dev --offline --internal-disable-edge-functions --no-open --skip-gitignore --dir dist --functions netlify/functions",
+    "seed:blobs": "node scripts/seed-netlify-blobs.mjs",
+    "check": "node --check netlify/functions/media-handler.mjs && node --check netlify/functions/missions-handler.mjs && node --check netlify/functions/youtube-proxy.mjs && node --check netlify/functions/send-email.mjs && node --check netlify/functions/volunteers-handler.mjs && node --check scripts/build-netlify.mjs && node --check scripts/seed-netlify-blobs.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.0.2"
+  },
+  "devDependencies": {
+    "netlify-cli": "27.4.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

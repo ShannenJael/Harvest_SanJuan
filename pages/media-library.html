@@ -818,9 +818,30 @@
         // Configuration
         const SESSION_KEY = 'calvary_media_session';
         const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+        const MEDIA_ENDPOINT = '/.netlify/functions/media-handler';
 
         let currentPath = '';
         let selectedFile = null;
+
+        function getStoredSession() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            } catch (error) {
+                localStorage.removeItem(SESSION_KEY);
+                return null;
+            }
+        }
+
+        function mediaFetch(formData) {
+            const session = getStoredSession();
+            if (session && session.token) {
+                formData.append('token', session.token);
+            }
+            return fetch(MEDIA_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            });
+        }
 
         // Folder structure
         const defaultFolderStructure = [
@@ -901,7 +922,7 @@
             formData.append('username', username);
             formData.append('password', password);
 
-            fetch('../php/media-handler.php', {
+            fetch(MEDIA_ENDPOINT, {
                 method: 'POST',
                 body: formData
             })
@@ -910,7 +931,8 @@
                 if (data.success) {
                     const session = {
                         username: username,
-                        timestamp: Date.now()
+                        timestamp: Date.now(),
+                        token: data.token
                     };
                     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
                     showLibrary(username);
@@ -926,13 +948,10 @@
         });
 
         function checkSession() {
-            const session = localStorage.getItem(SESSION_KEY);
-            if (session) {
-                const sessionData = JSON.parse(session);
-                if (Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
-                    showLibrary(sessionData.username);
-                    return;
-                }
+            const sessionData = getStoredSession();
+            if (sessionData && sessionData.token && Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
+                showLibrary(sessionData.username);
+                return;
             }
             showLogin();
         }
@@ -1059,10 +1078,7 @@
             formData.append('action', 'list');
             formData.append('path', currentPath);
 
-            fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
@@ -1204,10 +1220,7 @@
                 formData.append('path', currentPath);
                 formData.append('file', file);
 
-                fetch('../php/media-handler.php', {
-                    method: 'POST',
-                    body: formData
-                })
+                mediaFetch(formData)
                 .then(response => response.json())
                 .then(data => {
                     uploaded++;
@@ -1254,10 +1267,7 @@
             formData.append('path', currentPath);
             formData.append('name', name);
 
-            fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 closeModal('newFolderModal');
@@ -1279,7 +1289,7 @@
             const formData = new FormData();
             formData.append('action', 'listAllFolders');
 
-            fetch('../php/media-handler.php', { method: 'POST', body: formData })
+            mediaFetch(formData)
                 .then(r => r.json())
                 .then(data => {
                     const folders = data.folders || [];
@@ -1321,7 +1331,7 @@
             formData.append('action', 'deleteFolder');
             formData.append('path', folderPath);
 
-            fetch('../php/media-handler.php', { method: 'POST', body: formData })
+            mediaFetch(formData)
                 .then(r => r.json())
                 .then(data => {
                     if (data.success) {
@@ -1345,10 +1355,7 @@
             formData.append('action', 'deleteFolder');
             formData.append('path', folderPath);
 
-            fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
@@ -1405,10 +1412,7 @@
             formData.append('path', currentPath);
             formData.append('file', selectedFile.name);
 
-            fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 closeModal('fileDetailsModal');
@@ -1456,10 +1460,7 @@
             formData.append('action', 'list');
             formData.append('path', '');
 
-            return fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            return mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
@@ -1538,10 +1539,7 @@
             formData.append('toPath', toPath);
             formData.append('file', fileName);
 
-            fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
@@ -1574,10 +1572,7 @@
             formData.append('toPath', toPath);
             formData.append('file', selectedFile.name);
 
-            fetch('../php/media-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            mediaFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {

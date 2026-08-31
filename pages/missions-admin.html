@@ -396,20 +396,36 @@
 
         const SESSION_KEY = 'missions_admin_session';
         const SESSION_DURATION = 30 * 60 * 1000; // 30 minutes
+        const MISSIONS_ENDPOINT = '/.netlify/functions/missions-handler';
 
         function checkSession() {
-            const session = localStorage.getItem(SESSION_KEY);
-            if (session) {
-                const sessionData = JSON.parse(session);
-                if (Date.now() < sessionData.expires) {
-                    showUploadForm(sessionData.username);
-                    loadCurrentLetter();
-                    return true;
-                } else {
-                    localStorage.removeItem(SESSION_KEY);
-                }
+            const sessionData = getStoredSession();
+            if (sessionData && sessionData.token && Date.now() < sessionData.expires) {
+                showUploadForm(sessionData.username);
+                loadCurrentLetter();
+                return true;
             }
             return false;
+        }
+
+        function getStoredSession() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            } catch (error) {
+                localStorage.removeItem(SESSION_KEY);
+                return null;
+            }
+        }
+
+        function missionsFetch(formData) {
+            const session = getStoredSession();
+            if (session && session.token) {
+                formData.append('token', session.token);
+            }
+            return fetch(MISSIONS_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            });
         }
 
         function handleLogin(event) {
@@ -424,7 +440,7 @@
             formData.append('username', username);
             formData.append('password', password);
 
-            fetch('../php/missions-handler.php', {
+            fetch(MISSIONS_ENDPOINT, {
                 method: 'POST',
                 body: formData
             })
@@ -434,7 +450,8 @@
                     // Save session
                     localStorage.setItem(SESSION_KEY, JSON.stringify({
                         username: username,
-                        expires: Date.now() + SESSION_DURATION
+                        expires: Date.now() + (data.expiresIn || SESSION_DURATION),
+                        token: data.token
                     }));
                     showUploadForm(username);
                     loadCurrentLetter();
@@ -487,7 +504,7 @@
         }
 
         function loadCurrentLetter() {
-            fetch('../data/missionary-letter.json?t=' + Date.now())
+            fetch(MISSIONS_ENDPOINT + '?action=current&t=' + Date.now())
                 .then(response => {
                     if (!response.ok) throw new Error('No letter');
                     return response.json();
@@ -503,8 +520,8 @@
         function handleUpload(event) {
             event.preventDefault();
 
-            const session = localStorage.getItem(SESSION_KEY);
-            if (!session) {
+            const session = getStoredSession();
+            if (!session || !session.token) {
                 handleLogout();
                 return;
             }
@@ -529,10 +546,7 @@
                 console.log('PDF appended to form data');
             }
 
-            fetch('../php/missions-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            missionsFetch(formData)
             .then(response => response.json())
             .then(data => {
                 console.log('Server response:', data);

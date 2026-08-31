@@ -8,6 +8,7 @@ Thumbs.db
 
 # Temp files
 *.tmp
+.tmp-*
 *.bak
 *.swp
 *~
@@ -17,6 +18,10 @@ data/media-library/
 
 # Node modules (if any)
 node_modules/
+
+# Netlify build output and local state
+dist/
+.netlify/
 
 # Logs
 *.log

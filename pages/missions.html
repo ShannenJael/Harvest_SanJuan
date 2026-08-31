@@ -545,7 +545,7 @@
             }
 
             // Load missionary letter from JSON file
-            fetch('../data/missionary-letter.json?t=' + Date.now())
+            fetch('/.netlify/functions/missions-handler?action=current&t=' + Date.now())
                 .then(function(response) {
                     if (!response.ok) throw new Error('Letter not found');
                     return response.json();
@@ -558,8 +558,8 @@
                         var headerHtml = '<div class="letter-date"><i class="fas fa-calendar-alt"></i> ' + (data.date || 'This Week') + '</div>';
 
                         if (data.pdfFile) {
-                            var pdfUrl = '../data/' + data.pdfFile;
-                            renderQrCode(window.location.origin + '/data/' + data.pdfFile);
+                            var pdfUrl = data.pdfUrl || ('../data/' + data.pdfFile);
+                            renderQrCode(new URL(pdfUrl, window.location.href).href);
                             document.getElementById('letter-content').innerHTML =
                                 headerHtml +
                                 '<div class="letter-pdf">' +

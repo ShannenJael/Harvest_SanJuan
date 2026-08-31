@@ -181,7 +181,7 @@
                     <div class="contact-form-box">
                         <h2>Prayer Request</h2>
                         <div id="form-status" style="display: none; padding: 15px; margin-bottom: 20px; border-radius: 5px;"></div>
-                        <form id="contact-form" class="contact-form-dark" action="send-email.php" method="POST">
+                        <form id="contact-form" class="contact-form-dark" action="/.netlify/functions/send-email" method="POST">
                             <!-- Honeypot field for spam protection - hidden from users -->
                             <div style="position: absolute; left: -9999px;">
                                 <input type="text" name="website" tabindex="-1" autocomplete="off">
@@ -224,7 +224,7 @@
                         submitBtn.disabled = true;
                         submitBtn.textContent = 'Sending...';
 
-                        fetch('send-email.php', {
+                        fetch('/.netlify/functions/send-email', {
                             method: 'POST',
                             body: formData
                         })

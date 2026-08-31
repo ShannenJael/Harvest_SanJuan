@@ -345,6 +345,7 @@ Donald White    | 920 DENTON BLVD NW APT 261   | 0.7 miles
     <script>
         const SESSION_KEY = 'visitation_report_session';
         const SESSION_TIMEOUT = 4 * 60 * 60 * 1000; // 4 hours
+        const MEDIA_ENDPOINT = '/.netlify/functions/media-handler';
 
         const loginSection = document.getElementById('loginSection');
         const creatorSection = document.getElementById('creatorSection');
@@ -363,17 +364,23 @@ Donald White    | 920 DENTON BLVD NW APT 261   | 0.7 miles
         }
 
         function checkSession() {
-            const session = localStorage.getItem(SESSION_KEY);
-            if (session) {
-                const sessionData = JSON.parse(session);
-                if (Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
-                    loginSection.style.display = 'none';
-                    creatorSection.style.display = 'block';
-                    return;
-                }
+            const sessionData = getStoredSession();
+            if (sessionData && sessionData.token && Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
+                loginSection.style.display = 'none';
+                creatorSection.style.display = 'block';
+                return;
             }
             loginSection.style.display = 'block';
             creatorSection.style.display = 'none';
+        }
+
+        function getStoredSession() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            } catch (error) {
+                localStorage.removeItem(SESSION_KEY);
+                return null;
+            }
         }
 
         function logout() {
@@ -396,13 +403,14 @@ Donald White    | 920 DENTON BLVD NW APT 261   | 0.7 miles
                 formData.append('username', document.getElementById('username').value);
                 formData.append('password', document.getElementById('password').value);
 
-                const response = await fetch('../php/media-handler.php', { method: 'POST', body: formData });
+                const response = await fetch(MEDIA_ENDPOINT, { method: 'POST', body: formData });
                 const result = await response.json();
 
                 if (result.success) {
                     localStorage.setItem(SESSION_KEY, JSON.stringify({
                         username: result.username,
-                        timestamp: Date.now()
+                        timestamp: Date.now(),
+                        token: result.token
                     }));
                     checkSession();
                 } else {

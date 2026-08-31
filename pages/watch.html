@@ -864,7 +864,7 @@
 
         async function fetchActualVideos(container, fallbackVideos, limit) {
             try {
-                const response = await fetch(`../php/youtube-proxy.php?mode=channelLatest&channelId=${encodeURIComponent(YT_CHANNEL_ID)}&maxResults=${limit}`);
+                const response = await fetch(`/.netlify/functions/youtube-proxy?mode=channelLatest&channelId=${encodeURIComponent(YT_CHANNEL_ID)}&maxResults=${limit}`);
                 if (!response.ok) throw new Error('YouTube API error');
                 const data = await response.json();
                 const videos = (data.items || []).map(item => ({
@@ -886,7 +886,7 @@
         async function fetchPlaylistVideos(container, playlistId, fallbackVideos, limit, returnLatest = false) {
             try {
                 console.log('Fetching playlist:', playlistId);
-                const response = await fetch(`../php/youtube-proxy.php?mode=playlistItems&playlistId=${encodeURIComponent(playlistId)}&maxResults=${limit}`);
+                const response = await fetch(`/.netlify/functions/youtube-proxy?mode=playlistItems&playlistId=${encodeURIComponent(playlistId)}&maxResults=${limit}`);
                 console.log('Response status:', response.status, response.ok);
                 if (!response.ok) throw new Error('YouTube API error');
                 const data = await response.json();
@@ -1119,7 +1119,7 @@
         // Check for active live stream using YouTube API
         async function checkForLiveStream() {
             try {
-                const response = await fetch(`../php/youtube-proxy.php?mode=channelLatest&channelId=${encodeURIComponent(YT_CHANNEL_ID)}&maxResults=5`);
+                const response = await fetch(`/.netlify/functions/youtube-proxy?mode=channelLatest&channelId=${encodeURIComponent(YT_CHANNEL_ID)}&maxResults=5`);
                 if (!response.ok) return null;
                 const data = await response.json();
 

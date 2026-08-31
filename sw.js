@@ -1,6 +1,6 @@
 // Harvest Baptist Church San Juan Service Worker
 // Change this version number when you deploy updates
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8-netlify';
 const CACHE_NAME = 'hbc-sanjuan-' + CACHE_VERSION;
 
 const urlsToCache = [
@@ -15,7 +15,6 @@ const urlsToCache = [
     '/pages/contact.html',
     '/pages/beliefs.html',
     '/pages/ministries.html',
-    '/pages/events.html',
     '/pages/give.html',
     '/pages/visit.html',
     '/pages/heaven.html',
@@ -77,6 +76,12 @@ self.addEventListener('activate', function(event) {
 // Fetch event - network first for HTML, cache first for assets
 self.addEventListener('fetch', function(event) {
     var request = event.request;
+
+    // Always fetch serverless function responses fresh
+    if (request.url.includes('/.netlify/functions/')) {
+        event.respondWith(fetch(request));
+        return;
+    }
 
     // Always fetch dynamic data fresh
     if (request.url.includes('/data/')) {

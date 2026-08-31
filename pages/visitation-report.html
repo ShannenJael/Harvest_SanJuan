@@ -484,6 +484,7 @@
     <script>
         const SESSION_KEY = 'visitation_report_session';
         const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+        const MEDIA_ENDPOINT = '/.netlify/functions/media-handler';
 
         // Check session on load
         document.addEventListener('DOMContentLoaded', function() {
@@ -506,16 +507,33 @@
         });
 
         function checkSession() {
-            const session = localStorage.getItem(SESSION_KEY);
-            if (session) {
-                const sessionData = JSON.parse(session);
-                if (Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
-                    showDashboard();
-                    loadReport();
-                    return;
-                }
+            const sessionData = getStoredSession();
+            if (sessionData && sessionData.token && Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
+                showDashboard();
+                loadReport();
+                return;
             }
             showLogin();
+        }
+
+        function getStoredSession() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            } catch (error) {
+                localStorage.removeItem(SESSION_KEY);
+                return null;
+            }
+        }
+
+        function mediaFetch(formData) {
+            const session = getStoredSession();
+            if (session && session.token) {
+                formData.append('token', session.token);
+            }
+            return fetch(MEDIA_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            });
         }
 
         function showLogin() {
@@ -547,7 +565,7 @@
                 formData.append('username', username);
                 formData.append('password', password);
 
-                const response = await fetch('../php/media-handler.php', {
+                const response = await fetch(MEDIA_ENDPOINT, {
                     method: 'POST',
                     body: formData
                 });
@@ -557,7 +575,8 @@
                 if (result.success) {
                     localStorage.setItem(SESSION_KEY, JSON.stringify({
                         username: username,
-                        timestamp: Date.now()
+                        timestamp: Date.now(),
+                        token: result.token
                     }));
                     showDashboard();
                     loadReport();
@@ -591,10 +610,7 @@
                     formData.append('endDate', endDate);
                 }
 
-                const response = await fetch('../php/media-handler.php', {
-                    method: 'POST',
-                    body: formData
-                });
+                const response = await mediaFetch(formData);
 
                 const result = await response.json();
                 if (result.success && result.cards) {

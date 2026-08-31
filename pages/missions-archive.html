@@ -431,6 +431,7 @@
     <script>
         const SESSION_KEY = 'calvary_missions_archive_session';
         const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+        const MISSIONS_ENDPOINT = '/.netlify/functions/missions-handler';
         let isLoggedIn = false;
 
         // Check session on load
@@ -440,15 +441,32 @@
         });
 
         function checkSession() {
-            const session = localStorage.getItem(SESSION_KEY);
-            if (session) {
-                const sessionData = JSON.parse(session);
-                if (Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
-                    showAdminPanel(sessionData.username);
-                    return;
-                }
+            const sessionData = getStoredSession();
+            if (sessionData && sessionData.token && Date.now() - sessionData.timestamp < SESSION_TIMEOUT) {
+                showAdminPanel(sessionData.username);
+                return;
             }
             showLoginPanel();
+        }
+
+        function getStoredSession() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            } catch (error) {
+                localStorage.removeItem(SESSION_KEY);
+                return null;
+            }
+        }
+
+        function missionsFetch(formData) {
+            const session = getStoredSession();
+            if (session && session.token) {
+                formData.append('token', session.token);
+            }
+            return fetch(MISSIONS_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            });
         }
 
         function showLoginPanel() {
@@ -476,7 +494,7 @@
             formData.append('username', username);
             formData.append('password', password);
 
-            fetch('../php/missions-handler.php', {
+            fetch(MISSIONS_ENDPOINT, {
                 method: 'POST',
                 body: formData
             })
@@ -485,7 +503,8 @@
                 if (data.success) {
                     const session = {
                         username: username,
-                        timestamp: Date.now()
+                        timestamp: Date.now(),
+                        token: data.token
                     };
                     localStorage.setItem(SESSION_KEY, JSON.stringify(session));
                     showAdminPanel(username);
@@ -535,10 +554,7 @@
                 formData.append('letterPdf', pdfFile);
             }
 
-            fetch('../php/missions-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            missionsFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
@@ -563,10 +579,7 @@
             formData.append('action', 'archive_delete');
             formData.append('index', index);
 
-            fetch('../php/missions-handler.php', {
-                method: 'POST',
-                body: formData
-            })
+            missionsFetch(formData)
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
@@ -593,7 +606,7 @@
         }
 
         function loadArchive() {
-            fetch('../data/missionary-letters.json?t=' + Date.now())
+            fetch(MISSIONS_ENDPOINT + '?action=archive&t=' + Date.now())
                 .then(function(response) {
                     if (!response.ok) throw new Error('No archive');
                     return response.json();
@@ -609,7 +622,7 @@
                     container.innerHTML = letters.map(function(letter, index) {
                         var title = (letter.missionaryName || 'Missionary Update') + (letter.location ? ' - ' + letter.location : '');
                         var date = letter.date || '';
-                        var pdfLink = letter.pdfFile ? ('../data/' + letter.pdfFile) : '';
+                        var pdfLink = letter.pdfUrl || (letter.pdfFile ? ('../data/' + letter.pdfFile) : '');
                         var fileExt = letter.pdfFile ? letter.pdfFile.split('.').pop().toLowerCase() : '';
                         var fileIcon = fileExt === 'pdf' ? 'fa-file-pdf' : 'fa-file-word';
                         var fileLabel = fileExt === 'pdf' ? 'View PDF' : 'View File';

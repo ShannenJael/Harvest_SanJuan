@@ -520,7 +520,7 @@
             formData.append('visitorName', visitorName);
 
             try {
-                const response = await fetch('../php/media-handler.php', {
+                const response = await fetch('/.netlify/functions/media-handler', {
                     method: 'POST',
                     body: formData
                 });

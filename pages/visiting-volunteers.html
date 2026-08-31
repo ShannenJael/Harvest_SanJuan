@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View New Movers Visitation volunteers - Harvest Baptist Church San Juan">
+    <title>Visitation Volunteers | Harvest Baptist Church San Juan</title>
+    <link rel="icon" type="image/png" href="../images/hbcsanjuan_logo_with_border.png">
+    <link rel="apple-touch-icon" href="../images/hbcsanjuan_logo_with_border.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .volunteer-shell {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e7ecef;
+            border-radius: 8px;
+            padding: 28px;
+        }
+        .login-panel {
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            border: 1px solid #cbd5df;
+            border-radius: 6px;
+            padding: 12px;
+            font: inherit;
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: #f2fbfb;
+            border: 1px solid #cfeded;
+            border-radius: 8px;
+            min-width: 160px;
+            padding: 14px;
+        }
+        .stat strong {
+            display: block;
+            color: #14AFB1;
+            font-size: 1.6rem;
+        }
+        .volunteer-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+        .volunteer-table th,
+        .volunteer-table td {
+            border-bottom: 1px solid #edf1f4;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .volunteer-table th {
+            background: #f7f9fb;
+            font-weight: 700;
+        }
+        .status-message {
+            display: none;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            padding: 14px;
+        }
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 0;
+            border-radius: 6px;
+            background: #14AFB1;
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 700;
+            padding: 10px 14px;
+            text-decoration: none;
+        }
+        .btn-secondary {
+            background: #2f3a45;
+        }
+        @media (max-width: 760px) {
+            .panel {
+                padding: 20px;
+            }
+            .volunteer-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="../index.html" class="logo">
+                    <img src="../images/hbcsanjuan_logo_with_border.png" alt="Harvest Baptist Church San Juan">
+                    <span>Harvest Baptist Church San Juan</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="visit.html">I'm New</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="visitation.html">Visitation</a></li>
+                    <li><a href="directions.html">Directions</a></li>
+                    <li><a href="give.html">Give</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="container">
+            <h1>Visitation Volunteers</h1>
+            <p>New Movers Visitation volunteer list</p>
+        </div>
+    </section>
+
+    <section class="ministry-single-content">
+        <div class="container">
+            <div class="volunteer-shell">
+                <div id="loginPanel" class="panel login-panel">
+                    <h2>Volunteer List Login</h2>
+                    <div id="loginError" class="status-message error" aria-live="polite">Invalid username or password.</div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" required autocomplete="username">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn-action" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    </form>
+                </div>
+
+                <div id="dashboard" class="panel" style="display: none;">
+                    <div class="toolbar">
+                        <div>
+                            <h2 style="margin-bottom: 4px;">New Movers Volunteers</h2>
+                            <p id="lastUpdated" style="margin: 0; color: #667;">Last updated: Never</p>
+                        </div>
+                        <div>
+                            <button type="button" class="btn-action btn-secondary" onclick="downloadCsv()"><i class="fas fa-download"></i> Export CSV</button>
+                            <button type="button" class="btn-action" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <span>Total Volunteers</span>
+                            <strong id="totalVolunteers">0</strong>
+                        </div>
+                    </div>
+
+                    <table class="volunteer-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Submitted</th>
+                            </tr>
+                        </thead>
+                        <tbody id="volunteerRows">
+                            <tr><td colspan="5">No volunteers yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const VOLUNTEERS_ENDPOINT = '/.netlify/functions/volunteers-handler';
+        const SESSION_KEY = 'visitation_volunteers_session';
+        const SESSION_TIMEOUT = 60 * 60 * 1000;
+        let volunteers = [];
+
+        document.addEventListener('DOMContentLoaded', checkSession);
+
+        document.getElementById('loginForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const loginBtn = document.getElementById('loginBtn');
+            const loginError = document.getElementById('loginError');
+            loginError.style.display = 'none';
+            loginBtn.disabled = true;
+
+            const formData = new FormData(this);
+            formData.append('action', 'login');
+
+            try {
+                const response = await fetch(VOLUNTEERS_ENDPOINT, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.success) {
+                    localStorage.setItem(SESSION_KEY, JSON.stringify({
+                        username: result.username,
+                        token: result.token,
+                        timestamp: Date.now()
+                    }));
+                    showDashboard();
+                    await loadVolunteers();
+                } else {
+                    loginError.textContent = result.message || 'Invalid username or password.';
+                    loginError.style.display = 'block';
+                }
+            } catch (error) {
+                loginError.textContent = 'Network error. Please try again.';
+                loginError.style.display = 'block';
+            }
+
+            loginBtn.disabled = false;
+        });
+
+        function getStoredSession() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+            } catch (error) {
+                localStorage.removeItem(SESSION_KEY);
+                return null;
+            }
+        }
+
+        function checkSession() {
+            const session = getStoredSession();
+            if (session && session.token && Date.now() - session.timestamp < SESSION_TIMEOUT) {
+                showDashboard();
+                loadVolunteers();
+                return;
+            }
+            showLogin();
+        }
+
+        function showLogin() {
+            document.getElementById('loginPanel').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPanel').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+        }
+
+        async function loadVolunteers() {
+            const session = getStoredSession();
+            const formData = new FormData();
+            formData.append('action', 'list');
+            formData.append('token', session.token);
+
+            const response = await fetch(VOLUNTEERS_ENDPOINT, {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            if (!result.success) {
+                logout();
+                return;
+            }
+
+            volunteers = result.volunteers || [];
+            document.getElementById('totalVolunteers').textContent = volunteers.length;
+            document.getElementById('lastUpdated').textContent = 'Last updated: ' + (result.lastUpdated ? new Date(result.lastUpdated).toLocaleString() : 'Never');
+            renderRows();
+        }
+
+        function renderRows() {
+            const rows = document.getElementById('volunteerRows');
+            if (!volunteers.length) {
+                rows.innerHTML = '<tr><td colspan="5">No volunteers yet.</td></tr>';
+                return;
+            }
+
+            rows.innerHTML = volunteers.map(volunteer => `
+                <tr>
+                    <td>${volunteer.firstName || ''} ${volunteer.lastName || ''}</td>
+                    <td>${volunteer.email || ''}</td>
+                    <td>${volunteer.phone || ''}</td>
+                    <td>${volunteer.address || '-'}</td>
+                    <td>${volunteer.submittedDate ? new Date(volunteer.submittedDate).toLocaleString() : '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function downloadCsv() {
+            const headers = ['First Name', 'Last Name', 'Email', 'Phone', 'Address', 'Submitted'];
+            const rows = volunteers.map(volunteer => [
+                volunteer.firstName || '',
+                volunteer.lastName || '',
+                volunteer.email || '',
+                volunteer.phone || '',
+                volunteer.address || '',
+                volunteer.submittedDate || ''
+            ]);
+            const csv = [headers, ...rows]
+                .map(row => row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(','))
+                .join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'visitation-volunteers.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function logout() {
+            localStorage.removeItem(SESSION_KEY);
+            showLogin();
+        }
+    </script>
+</body>
+</html>

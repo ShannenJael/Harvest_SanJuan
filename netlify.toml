@@ -1,0 +1,65 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[functions."media-handler"]
+  included_files = ["data/visitation-cards.json"]
+
+[functions."missions-handler"]
+  included_files = ["data/missionary-letter.json", "data/missionary-letters.json"]
+
+[dev]
+  publish = "dist"
+  port = 8888
+  autoLaunch = false
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[redirects]]
+  from = "/php/media-handler.php"
+  to = "/.netlify/functions/media-handler"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/php/missions-handler.php"
+  to = "/.netlify/functions/missions-handler"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/php/youtube-proxy.php"
+  to = "/.netlify/functions/youtube-proxy"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/pages/send-email.php"
+  to = "/.netlify/functions/send-email"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/pages/ushers-help.php"
+  to = "/pages/ushers-help.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/visit-new-movers.php"
+  to = "/pages/visit-new-movers.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/visiting-volunteers.php"
+  to = "/pages/visiting-volunteers.html"
+  status = 301
+  force = true

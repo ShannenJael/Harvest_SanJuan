@@ -289,7 +289,7 @@
                         </div>
                         <div class="decision-form-box">
                             <div id="heaven-form-status" style="display: none; padding: 15px; margin-bottom: 20px; border-radius: 5px;"></div>
-                            <form id="heaven-form" class="salvation-form" action="send-email.php" method="POST">
+                            <form id="heaven-form" class="salvation-form" action="/.netlify/functions/send-email" method="POST">
                                 <!-- Honeypot field for spam protection - hidden from users -->
                                 <div style="position: absolute; left: -9999px;">
                                     <input type="text" name="website" tabindex="-1" autocomplete="off">
@@ -323,7 +323,7 @@
                                 submitBtn.disabled = true;
                                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-                                fetch('send-email.php', {
+                                fetch('/.netlify/functions/send-email', {
                                     method: 'POST',
                                     body: formData
                                 })
