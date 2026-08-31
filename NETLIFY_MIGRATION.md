@@ -12,7 +12,7 @@ Set these in Netlify project settings for the Functions scope:
 - `MEDIA_SESSION_SECRET`: long random string
 - `MISSIONS_SESSION_SECRET`: long random string
 - `VISITATION_SESSION_SECRET`: long random string
-- `YOUTUBE_API_KEY`: YouTube Data API key for the watch page
+- `YOUTUBE_API_KEY`: YouTube Data API key for the watch page. The legacy PHP files in `php/` read the same variable from the environment; no API key is stored in the repository.
 - `CONTACT_WEBHOOK_URL`: optional webhook for contact/prayer/heaven form notifications
 - `VOLUNTEER_WEBHOOK_URL`: optional webhook for New Movers volunteer notifications
 

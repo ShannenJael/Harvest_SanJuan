@@ -14,7 +14,13 @@ $maxResults = isset($params['maxResults']) ? intval($params['maxResults']) : 3;
 $playlistId = $params['playlistId'] ?? ($params['pid'] ?? '');
 $channelId = $params['channelId'] ?? ($params['cid'] ?? '');
 
-$apiKey = 'AIzaSyAsVWkfl8u6urcct-ofHJdeR6PQYGtg66U';
+$apiKey = getenv('YOUTUBE_API_KEY') ?: '';
+
+if ($apiKey === '') {
+    http_response_code(500);
+    echo json_encode(['error' => 'YouTube API key is not configured']);
+    exit;
+}
 
 if ($maxResults < 1) {
     $maxResults = 1;

@@ -8,7 +8,12 @@ if (isset($_GET['ytmode'])) {
     $pid = $p['playlistId'] ?? ($p['pid'] ?? '');
     $cid = $p['channelId'] ?? ($p['cid'] ?? '');
     $max = min(10, max(1, intval($p['maxResults'] ?? 3)));
-    $key = 'AIzaSyAsVWkfl8u6urcct-ofHJdeR6PQYGtg66U';
+    $key = getenv('YOUTUBE_API_KEY') ?: '';
+    if ($key === '') {
+        http_response_code(500);
+        echo json_encode(['error' => 'YouTube API key is not configured']);
+        exit;
+    }
     if ($mode === 'playlistItems' && $pid) {
         $url = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=$max&playlistId=" . urlencode($pid) . "&key=$key";
     } elseif ($mode === 'channelLatest' && $cid) {
